@@ -1,5 +1,9 @@
 <?php
+
+session_start();
+echo $_SESSION['username'];
 require_once __DIR__ . "/koneksi.php";
+require_once __DIR__ . "/auth.php";
 
 if (!isset($koneksi)) {
     die("Koneksi database belum tersedia.");
@@ -143,7 +147,9 @@ function kelas_badge($jenis)
             <h1>Data Anggota Perpustakaan</h1>
             <p class="subtitle">Daftar anggota yang sudah terdaftar</p>
         </div>
-        <a class="btn" href="form_anggota.php">+ Tambah Anggota</a>
+        <a class="btn" href="form_anggota.php">+ Tambah Anggota</a><br>
+        <form action="logout.php" method="post" style="display:inline;">
+            <button type="submit" class="btn">Logout</button>
     </div>
 
     <div class="ringkasan">Jumlah Data: <strong><?php echo $jumlah_data; ?></strong></div>
